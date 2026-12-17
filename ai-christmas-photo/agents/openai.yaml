@@ -1,0 +1,13 @@
+interface:
+  display_name: 圣诞照相馆
+  short_description: 九种圣诞风格可选，用人物或宠物照片生成节日写真、头像和贺卡
+  default_prompt: 用 $ai-christmas-photo 把我上传的照片做成一张暖金圣诞树下的写真，保留原本的五官和发型。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

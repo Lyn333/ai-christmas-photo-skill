@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>圣诞照相馆 · 选片册</title>
+<style>
+:root{--pine:#163f32;--red:#aa2c27;--rule:#d9d3c4;--sheet:url(ai-christmas-photo/assets/christmas.jpg);--serif:Georgia,'Songti SC','Noto Serif CJK SC',serif}
+*{box-sizing:border-box}body{margin:0;background:#f6f3ea;color:var(--pine);font:15px/1.55 'PingFang SC','Microsoft Yahei',sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:none;background:none;padding:0}a{color:inherit;text-decoration:none}button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #cc8523;outline-offset:3px}main{width:min(1150px,93%);margin:auto}header,footer,.flex,.mark{display:flex;align-items:center;justify-content:space-between}header{padding:20px 0 17px;border-bottom:1px solid var(--pine)}.mark{gap:14px}.mark svg{width:49px;color:var(--red)}h1,h2,p{margin:0}h1{font:700 29px/1.35 var(--serif);letter-spacing:3px}small,.serial{font:bold 10px Georgia;letter-spacing:2.6px}.open{font-size:13px;display:flex;align-items:center;gap:14px;padding:8px 14px;border:1px solid #b9c7bb;border-radius:24px}.open:hover{background:#e9ede3}
+section{display:grid;grid-template-columns:1.52fr 1fr;align-items:start;gap:clamp(24px,3.5vw,50px);padding:26px 0}h2{font:700 23px var(--serif);letter-spacing:1px}h2 i{color:var(--red);font:italic 24px Georgia;margin-right:10px}.flex>span,footer{font-size:12px;color:#686e62}#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.tile,.photo{position:relative;border-radius:6px;overflow:hidden;isolation:isolate;display:block;aspect-ratio:1/1}.tile{width:100%;min-width:0;color:white;text-align:left;box-shadow:0 1px 3px #35151020}.tile:before,.photo:before{content:'';position:absolute;inset:-1.3%;background-image:var(--sheet);background-size:300% 300%;background-position:var(--pos);z-index:-2;transition:transform .3s}.tile:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,#080d09ae);z-index:-1}.tile:hover:before{transform:scale(1.05)}.tile[aria-pressed=true]{outline:3px solid var(--red);outline-offset:2px}.tile b{position:absolute;bottom:11px;left:12px;font-size:16px;letter-spacing:1px;text-shadow:0 1px 3px #111}.tile em,.tile strong{position:absolute;top:10px;left:10px;background:#19181070;border:1px solid #fff8;font:italic 14px Georgia;border-radius:24px;padding:3px 8px}.tile strong{left:auto;right:9px;background:var(--red);width:25px;height:25px;display:grid;place-items:center;padding:0;border-color:white;font:16px sans-serif}.tile[aria-pressed=false] strong{display:none}
+aside{background:#fffdf7;border:1px solid var(--rule);border-radius:9px;box-shadow:0 5px 18px #2e332009;position:relative;overflow:hidden;padding:24px 27px 20px}aside:before{content:'';position:absolute;top:0;inset-inline:0;height:5px;background:repeating-linear-gradient(120deg,var(--red) 0 13px,transparent 13px 22px,var(--pine) 22px 35px,transparent 35px 44px)}.serial{color:#957443!important;letter-spacing:1.6px;font-size:10px!important}.preview{display:flex;gap:16px;align-items:center;margin:17px 0;padding-bottom:18px;border-bottom:1px dashed #cbc5b5}.photo{flex:0 0 86px;width:86px}.photo span{position:absolute;right:3px;bottom:3px;background:#152b24b5;color:#fff;border-radius:4px;padding:0 5px}.preview b{font:700 19px var(--serif);color:var(--red)}.preview p,.note{color:#65695f;font-size:13px;margin-top:6px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label,legend{display:block;font-weight:600;font-size:14px}select,textarea,.box{width:100%;display:block;min-width:0;border-radius:6px;border:1px solid var(--rule);background:#fffefb;font-weight:400;padding:9px;font-size:14px;margin-top:6px}label{min-width:0}label.wide{grid-column:span 2}textarea{height:62px;resize:vertical}#copy,.primary{display:flex;gap:10px;align-items:center;justify-content:center;background:var(--red);width:100%;padding:13px;color:white;border-radius:6px;font-weight:600;margin:17px 0 9px}#copy:hover,.primary:hover{background:#91201b}.note{font-size:12px;line-height:1.8}#view{text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:3px}.under{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#616b60;font-size:12px}footer{padding:16px 0 30px;border-top:1px solid var(--rule)}footer i{font:italic 16px Georgia;color:var(--red)}dialog{border:0;background:#fffdf7;color:inherit;border-radius:12px;width:min(90vw,490px);padding:22px}dialog::backdrop{background:#0e1c17aa}dialog .photo{width:100%;margin-top:14px}#raw{height:235px;line-height:1.8;margin-top:14px}#close{font:26px/1 Arial;padding:5px}#status{color:var(--red)}[hidden]{display:none!important}
+@media(max-width:950px){section{grid-template-columns:1.22fr 1fr;gap:24px}aside{padding:22px 17px}.tile b{font-size:14px;left:9px}.tile em{font-size:11px}}@media(max-width:760px){main{width:min(92%,560px)}header{padding:13px 0}.mark{gap:8px}.mark svg{width:36px}h1{font-size:21px}.open{font-size:12px;padding:7px 9px;gap:5px}small{font-size:8px;letter-spacing:1.8px}section{grid-template-columns:minmax(0,1fr);gap:19px;padding:15px 0}h2{font-size:19px}#gallery{gap:8px;margin-top:12px}.tile b{bottom:7px;left:5px;font-size:clamp(10px,3vw,14px);letter-spacing:0}.tile em{top:5px;left:5px;padding:2px 5px}.tile strong{width:19px;height:19px;top:5px;right:5px;font-size:12px}.tile[aria-pressed=true]{outline-width:2px}.fields{gap:12px}select,textarea{font-size:16px}footer i{font-size:13px}.preview{margin:13px 0}.photo{flex-basis:72px}.flex>span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<header><div class="mark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 4v11M26.5 9.5h11M28 5.5l8 8m0-8-8 8M32 16 19 30h7L14 42h9L8 55h48L41 42h9L38 30h7zM32 55v6M25 61h14"/><circle cx="32" cy="28" r="1"/><circle cx="28" cy="39" r="1"/><circle cx="38" cy="46" r="1"/><path d="M7 21h9M11.5 16.5v9M48 16h8m-4-4v8"/></svg><div><h1>圣诞照相馆</h1><small>CHRISTMAS STUDIO</small></div></div><a class="open" href="https://chatgpt.com/" target="_blank" rel="noopener">打开 ChatGPT <span>↗</span></a></header>
+<section><div><div class="flex"><h2><i>01</i>选一款圣诞风格</h2><span>点击样片切换风格</span></div><div id="gallery" aria-label="九种圣诞风格"></div></div>
+<aside><div class="flex"><h2><i>02</i>定制拍摄单</h2><span class="serial">DEC · 25</span></div>
+<div class="preview"><button class="photo" id="zoom" aria-label="查看大图"><span>⤢</span></button><div aria-live="polite"><b id="styleName"></b><p id="detail"></p></div></div>
+<div class="fields">
+<label>主角<select id="who"><option>单人</option><option>情侣</option><option>好友</option><option>全家福</option><option>人与宠物</option><option>宠物独照</option><option>纯场景</option></select></label>
+<label>素材<select id="src"><option>上传参考照</option><option>文字创作</option></select></label>
+<label>用途与画幅<select id="ratio"><option>写真 4:5</option><option>头像 1:1</option><option>壁纸 9:16</option><option>贺卡 3:2</option><option>竖照 3:4</option><option>横屏 16:9</option></select></label>
+<label>照片数量<select id="count"><option value="1">1 张主照</option><option value="3">3 张组照</option><option value="6">6 张组照</option><option value="9">9 张组照</option></select></label>
+<label class="wide">输出方式<select id="target"><option>ChatGPT · 直接生图</option><option>即梦 · 仅提示词</option><option>豆包 · 仅提示词</option><option>Midjourney · 仅提示词</option><option>Nano Banana · 仅提示词</option><option>ChatGPT · 仅提示词</option></select></label>
+<label class="wide">补充要求 <span style="font-weight:400;color:#76786f">（选填）</span><textarea id="more" maxlength="800" placeholder="例如，保留眼镜，换成红围巾，背景少一点装饰。"></textarea></label>
+</div><div class="under"><span id="status" role="status"></span><button id="view">预览指令</button></div>
+<button id="copy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>复制拍摄指令</button>
+<p class="note" id="tip"></p></aside></section>
+<footer><span>AI 样片仅供选风格 · 本页不收集照片</span><i>Merry Christmas!</i></footer></main>
+<dialog id="modal"><div class="flex"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div class="photo" id="large"></div><div id="textpane"><textarea readonly id="raw" aria-label="拍摄指令"></textarea><button class="primary" id="second">复制指令</button><p class="note" id="feedback" role="status"></p></div></dialog>
+<script>
+const styles=[["树下暖金","Golden Hour","蜂蜜色灯串与松针，像一张刚洗出来的家庭胶片。","室内暮色，深绿圣诞树、暖白钨丝灯、奶油色粗针织和一枚红玻璃球。窗光从侧面托亮肤色，树灯在身后化成大小不一的金色光斑，保留暗部的松针。"],["雪夜街灯","First Snow","蓝调雪夜里，一条红围巾和一把透明伞。","入夜的积雪街角，钴蓝天色、琥珀橱窗、深色呢大衣和一条绯红围巾。街灯逆光照出稀疏雪粒，伞缘高过眉毛，暖光从橱窗方向照亮脸。"],["丝绒圣诞红","Red Velvet","酒红幕布、缎面蝴蝶结和杂志封面般的硬光。","勃艮第红丝绒幕布、同色系礼服或西装、象牙白礼盒与红缎带。单侧硬光投出利落阴影，眼睛有小而清楚的高光，保留丝绒绒面层次和自然肤色。"],["北欧初雪","Winter White","高调白雪、雾松和自然天光，画面安静留白。","厚雪杉林、雾白天空、米白羊毛外套与一抹新鲜松绿。阴天漫射天光，雪地反光提亮眼眶，保留针织纹路和雪的淡蓝阴影，避免白色过曝。"],["拆礼物的早晨","Christmas Morning","窗边的晨光，牛皮纸和拆开礼物时的笑声。","客厅木地板、松枝花环、奶油白窗帘与牛皮纸包装。晨光从左侧落在枣红和松绿针织上，生活纪实质感，包装纸略有折痕。"],["毛孩子合照","Paws & Pine","在宠物眼睛的高度，拍下亲昵的一刻。","墨绿松树与枣红织毯，暖白柔光，大光圈浅景深。镜头与宠物眼睛等高，焦点落在眼睛和鼻尖，保留真实毛发走向、耳形和花纹。人可穿墨绿针织，宠物配饰仅按要求添加。"],["热可可市集","Cocoa Market","木屋灯串、升起的热气和冬夜街头的琥珀色。","木屋圣诞市集、松枝摊檐、琥珀灯串、墨绿呢大衣和一只红色陶杯。夜景抓拍，热气被逆光照亮，保留面部细节，招牌虚化。"],["千禧闪光派对","Flash Party","银色流苏、红帽子和直闪抓拍的俏皮瞬间。","银色金属流苏幕、红色圣诞帽与复古节日针织。千禧年袖珍相机近距离直闪，背景有清晰投影，略带彩色颗粒，脸部不过曝。"],["姜饼童话","Gingerbread Tale","把主角变成羊毛毡与黏土做成的微缩玩偶。","深蓝雪夜，暖窗姜饼屋、糖霜屋檐、毛毡松树与黏土礼物。将指定主角转成手工定格玩偶，用毛线、绒毛和哑光黏土表达可辨识特征，微距移轴，低位暖光照亮轮廓。"]];
+const el=id=>document.getElementById(id), value=id=>el(id).value;
+let active=0,whoSet=false;
+const pos=i=>i%3*50+'% '+Math.floor(i/3)*50+'%';
+styles.forEach(([name],i)=>{
+ const b=document.createElement('button'); b.className='tile'; b.style.setProperty('--pos',pos(i));
+ b.innerHTML='<em>0'+(i+1)+'</em><strong aria-hidden="true">✓</strong><b>'+name+'</b>'; b.onclick=()=>choose(i);el('gallery').appendChild(b);
+});
+function choose(i){
+ active=i;document.querySelectorAll('.tile').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));
+ el('styleName').textContent='0'+(i+1)+'  '+styles[i][0];el('detail').textContent=styles[i][2];
+ for(let id of ['zoom','large']) el(id).style.setProperty('--pos',pos(i));
+ if(!whoSet)el('who').selectedIndex=[0,1,0,0,3,4,0,2,5][i];refresh();
+}
+function refresh(){
+ el('status').textContent=value('who')+' · '+value('ratio').split(' ')[1]+' · '+value('count')+' 张';
+ el('tip').textContent='复制后粘贴到 ChatGPT 对话'+(!el('src').selectedIndex&&!el('target').selectedIndex?'，同时附上参考照':'')+'。'+(el('target').selectedIndex?'由 Skill 编写提示词，再到目标平台使用。':'由圣诞照相馆 Skill 在对话中生成图片。');
+}
+function instruction(){
+ const mode=el('target').selectedIndex,ref=!el('src').selectedIndex,scene=value('who')==='纯场景',n=value('count');
+ const layout=['竖构图，眼睛清晰，留出裁切空间','适合圆形裁切，关键细节靠近中心','上方三分之一留给时钟，主体偏下','主体靠左，右侧留白，除非另有要求请勿加字','保留上下边缘，适合竖版分享','用环境衬托主体，左右保留延伸空间'][el('ratio').selectedIndex];
+ return ['请使用 @ai-christmas-photo 圣诞照相馆，'+(mode?'只写适用于 '+value('target').split(' ·')[0]+' 的逐张完整提示词，不要生成图片。':'直接为我生成圣诞主题图片。'),
+ '风格 0'+(active+1)+'「'+styles[active][0]+'」，'+value('who')+'，'+value('ratio')+'，共 '+n+' 张。'+layout+'。',
+ (scene?'画面中不要人物或动物。':'只呈现指定主角，不沿用样片中的人物或动物。')+(ref?(scene?'参考随附原图的空间和主体。':(mode?'按用户会在生图平台附上参考照的方式撰写，':'根据随附参考照创作，')+'保留主角可辨识特征、数量与相对比例。'):(scene?'按文字描述创作。':'请按文字创作虚构主角，无需参考照。')),
+ '请根据主角调整该风格的动作和道具。'+(n==='1'?'只做一个完整画面。':'各张单独构图，保持外观与光线一致，变化景别、视线与动作，不要拼图。'),
+ value('more').trim()?'补充要求优先。'+value('more').trim():''].filter(Boolean).join('\n');
+}
+function modal(zoom){
+ el('title').textContent=zoom?el('styleName').textContent:'拍摄指令';
+ el('large').hidden=!zoom;el('textpane').hidden=zoom;
+ el('feedback').textContent='';el('raw').value=instruction();el('modal').showModal();
+}
+async function copy(){
+ const s=instruction();let ok=false;
+ try{await navigator.clipboard.writeText(s);ok=true}catch{
+ const temp=document.createElement('textarea');temp.value=s;temp.style.cssText='position:fixed;opacity:0;top:0';(el('modal').open?el('textpane'):document.body).appendChild(temp);temp.select();
+ try{ok=document.execCommand('copy')}catch{}temp.remove();
+ }
+ if(ok){el('status').textContent='已复制，请粘贴到 ChatGPT';el('feedback').textContent=el('tip').textContent}
+ else{if(!el('modal').open)modal(false);el('raw').focus();el('raw').select();el('feedback').textContent='已选中指令，请手动复制。'}
+}
+el('copy').onclick=el('second').onclick=copy;el('zoom').onclick=()=>modal(true);el('view').onclick=()=>modal(false);el('close').onclick=()=>el('modal').close();
+el('who').onchange=()=>{whoSet=true};document.querySelector('.fields').oninput=refresh;choose(0)
+</script></body></html>
