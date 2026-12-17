@@ -72,4 +72,4 @@ test ! -e ~/.codex/skills/ai-christmas-photo && cp -R ./ai-christmas-photo ~/.co
 - [分镜与平台](ai-christmas-photo/references/direction.md) 说明组照构图和提示词写法。
 - [选片册](index.html) 包含交互界面与指令生成逻辑。
 
-工作流灵感来自 [wenyachen/ai-wedding-photo-skill](https://github.com/wenyachen/ai-wedding-photo-skill)。本项目的圣诞样片由 AI 生成。
+
