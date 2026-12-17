@@ -44,7 +44,8 @@ mkdir -p ~/.codex/skills
 test ! -e ~/.codex/skills/ai-christmas-photo && cp -R ./ai-christmas-photo ~/.codex/skills/
 ```
 
-开启新对话，输入 `使用 $ai-christmas-photo 展示九种圣诞风格`。如果看不到菜单，检查安装路径是否为 `~/.codex/skills/ai-christmas-photo/SKILL.md`。本地安装与 ChatGPT 账号中的技能分开管理。
+开启新对话，输入 `使用 $ai-christmas-photo 展示九种圣诞风格`。
+如果看不到菜单，检查安装路径是否为 `~/.codex/skills/ai-christmas-photo/SKILL.md`。本地安装与 ChatGPT 账号中的技能分开管理。
 
 ## 使用选片册
 
